@@ -1,0 +1,74 @@
+﻿@model IEnumerable<DoctorManagementSystem.Models.Doctor>
+
+@* <h1>Book Appointment</h1>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <!-- الصورة -->
+                <img class="card-img-top"
+                     src="@Url.Content("~/images/" + item.Img)"
+                     style="width: 100%; height: auto;"
+                     alt="Doctor Image" />
+
+                <div class="card-body">
+                    <!-- اسم الدكتور -->
+                    <h5 class="card-title">@item.Name</h5>
+
+                    <!-- التخصص -->
+                    <p class="card-text">
+                        Specialization: @item.Specialization?.Name
+                    </p>
+
+                    <a href="#" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+@{
+    ViewData["Title"] = "Book Appointment";
+} *@
+
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h1>Book Appointment</h1>
+
+<form asp-action="BookAppointment" method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" name="searchName" class="form-control" placeholder="Search by Doctor Name" />
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="searchSpecialization" class="form-control" placeholder="Search by Specialization" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img class="card-img-top" src="@item.Img" alt="Doctor Image" style="height:200px;object-fit:cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text">Specialization: @item.Specialization?.Name</p>
+                    <a asp-action="Enroll" asp-route-id="@item.Id" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,32 @@
+﻿@model DoctorManagementSystem.Models.Appointment
+
+@{
+    ViewData["Title"] = "Enroll Appointment";
+    var doctor = ViewBag.Doctor as DoctorManagementSystem.Models.Doctor;
+    var slots = ViewBag.AvailableSlots as List<DateTime>;
+}
+
+<h2>Book Appointment with @doctor?.Name</h2>
+
+<form asp-action="Enroll" method="post">
+    <input type="hidden" asp-for="DoctorId" />
+
+    <!-- Patient Name -->
+    <div class="form-group">
+        <label asp-for="PatientName">Patient Name</label>
+        <input asp-for="PatientName" class="form-control" />
+    </div>
+
+    <!-- Appointment Date -->
+    <div class="form-group">
+        <label asp-for="AppointmentDate">Choose Appointment:</label>
+        <select asp-for="AppointmentDate" class="form-control">
+            @foreach (var slot in slots)
+            {
+                <option value="@slot.ToString("o")">@slot.ToString("dddd, dd MMM yyyy hh:mm tt")</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+</form>
